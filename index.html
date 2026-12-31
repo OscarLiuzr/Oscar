@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22currentColor%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20class=%22icon%20icon-tabler%20icons-tabler-outline%20icon-tabler-cloud-data-connection%22%3E%3Cpath%20stroke=%22none%22%20d=%22M0%200h24v24H0z%22%20fill=%22none%22%20/%3E%3Cpath%20d=%22M5%209.897c0%20-1.714%201.46%20-3.104%203.26%20-3.104c.275%20-1.22%201.255%20-2.215%202.572%20-2.611c1.317%20-.397%202.77%20-.134%203.811%20.69c1.042%20.822%201.514%202.08%201.239%203.3h.693a2.42%202.42%200%200%201%202.425%202.414a2.42%202.42%200%200%201%20-2.425%202.414h-8.315c-1.8%200%20-3.26%20-1.39%20-3.26%20-3.103%22%20/%3E%3Cpath%20d=%22M12%2013v3%22%20/%3E%3Cpath%20d=%22M10%2018a2%202%200%201%200%204%200a2%202%200%201%200%20-4%200%22%20/%3E%3Cpath%20d=%22M14%2018h7%22%20/%3E%3Cpath%20d=%22M3%2018h7%22%20/%3E%3C/svg%3E" crossorigin="use-credentials">
+<title>OscarLiu-Page</title>
+<style>
+:root {
+  --bg: #f6f7fb;
+  --bg-hero: #f8f7ff;
+  --bg-glow: #d9f7f4;
+  --text: #172033;
+  --text-sub: #596275;
+  --border: #e5e3fc;
+  --border-strong: #c9c5f7;
+  --primary: #5046b8;
+  --primary-btn: #5546d7;
+  --primary-btn-hover: #4638b8;
+  --card-hover: #efedff;
+  --warn-bg: rgba(255, 200, 0, 0.1);
+  --warn-border: rgba(255, 200, 0, 0.4);
+  --warn-title: #d49f00;
+  --btn-secondary-bg: #fff;
+  --btn-secondary-border: #ccd0da;
+  --btn-secondary-hover: #f2f3f7;
+  --btn-text: #172033;
+  --shadow: 0 4px 14px rgba(80, 70, 184, 0.12);
+}
+
+[data-theme="dark"] {
+  --bg: #0f1220;
+  --bg-hero: #131627;
+  --bg-glow: #2a3f5c;
+  --text: #e6e9f2;
+  --text-sub: #9aa3b8;
+  --border: #262a3a;
+  --border-strong: #3d4260;
+  --primary: #b3a8ff;
+  --primary-btn: #7c6ce8;
+  --primary-btn-hover: #6a5bd6;
+  --card-hover: #22263a;
+  --warn-bg: rgba(255, 200, 0, 0.12);
+  --warn-border: rgba(255, 200, 0, 0.35);
+  --warn-title: #e8b93c;
+  --btn-secondary-bg: #1c2030;
+  --btn-secondary-border: #33384d;
+  --btn-secondary-hover: #262b3f;
+  --btn-text: #e6e9f2;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box
+}
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+button,
+a {
+  font: inherit
+}
+.wrap {
+  width: min(960px, calc(100% - 32px));
+  margin: auto
+}
+main {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 80% 15%, var(--bg-glow), transparent 35%), var(--bg-hero);
+}
+.hero {
+  padding: 80px 0;
+  text-align: center
+}
+.tag {
+  display: inline-block;
+  padding: 7px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 99px;
+  color: var(--primary)
+}
+.hero h1 {
+  font-size: clamp(42px, 8vw, 76px);
+  line-height: 1;
+  margin: 24px auto;
+  max-width: 850px
+}
+.hero p {
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--text-sub);
+  max-width: 650px;
+  margin: auto
+}
+.notice-box {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: 10px;
+  padding: 15px 20px;
+  margin: 25px auto;
+  max-width: 650px;
+  text-align: left
+}
+.notice-title {
+  color: var(--warn-title);
+  font-weight: bold;
+  margin-bottom: 8px
+}
+.notice-content {
+  color: var(--text-sub);
+  line-height: 1.6
+}
+.links-section {
+  max-width: 650px;
+  margin: 0 auto;
+  text-align: left
+}
+.links-title {
+  color: var(--primary);
+  font-weight: bold;
+  margin: 20px 0 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border)
+}
+.link-item {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text)
+}
+.link-item:hover {
+  background: var(--card-hover)
+}
+.time-footer {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--text-sub);
+  font-size: 15px
+}
+
+/* ===== 娱乐专区按钮 ===== */
+.ent-btn {
+  display: inline-block;
+  padding: 13px 20px;
+  border-radius: 10px;
+  background: var(--primary-btn);
+  color: #fff;
+  text-decoration: none;
+  margin: 8px 0
+}
+.ent-btn:hover {
+  background: var(--primary-btn-hover)
+}
+.ent-btn.secondary {
+  background: var(--btn-secondary-bg);
+  border: 1px solid var(--btn-secondary-border);
+  color: var(--btn-text)
+}
+.ent-btn.secondary:hover {
+  background: var(--btn-secondary-hover)
+}
+.ent-placeholder {
+  color: var(--text-sub);
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 600px;
+  margin: 0 auto 32px
+}
+
+.view.hidden {
+  display: none
+}
+
+/* ===== 日历页面 ===== */
+.calendar-card {
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--btn-secondary-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  text-align: left
+}
+.calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px
+}
+.calendar-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text)
+}
+.calendar-nav {
+  display: flex;
+  gap: 8px;
+  align-items: center
+}
+.cal-nav-btn {
+  min-width: 38px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--btn-secondary-border);
+  background: var(--btn-secondary-bg);
+  color: var(--btn-text);
+  border-radius: 9px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  transition: background 0.2s ease, border-color 0.2s ease
+}
+.cal-nav-btn:hover {
+  background: var(--btn-secondary-hover)
+}
+.cal-nav-btn.today-btn {
+  background: var(--primary-btn);
+  border-color: var(--primary-btn);
+  color: #fff
+}
+.cal-nav-btn.today-btn:hover {
+  background: var(--primary-btn-hover)
+}
+.calendar-week,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px
+}
+.calendar-week {
+  margin-bottom: 8px
+}
+.week-day {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-sub);
+  padding: 6px 0
+}
+.cal-cell {
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease
+}
+.cal-cell:hover {
+  background: var(--card-hover)
+}
+.cal-cell.other-month {
+  color: var(--text-sub);
+  opacity: 0.45
+}
+.cal-cell.selected {
+  border-color: var(--border-strong);
+  background: var(--card-hover);
+  font-weight: 700
+}
+.cal-cell.today {
+  background: var(--primary-btn);
+  color: #fff;
+  font-weight: 700
+}
+.cal-cell.today:hover {
+  background: var(--primary-btn-hover)
+}
+.calendar-foot {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--text-sub);
+  font-size: 15px;
+  line-height: 1.6
+}
+.calendar-foot strong {
+  color: var(--text)
+}
+
+/* ===== 主题切换分段按钮（自动 / 浅色 / 暗色） ===== */
+.theme-switch {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 999;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--btn-secondary-bg);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+.theme-btn {
+  width: 38px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--text-sub);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  line-height: 1;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.theme-btn:hover {
+  color: var(--text);
+}
+.theme-btn.active {
+  background: var(--primary-btn);
+  color: #fff;
+}
+.theme-btn.active:hover {
+  color: #fff;
+}
+</style>
+</head>
+<body>
+
+<div id="themeSwitch" class="theme-switch" role="group" aria-label="主题切换">
+  <button type="button" class="theme-btn" data-theme="light" title="浅色模式">🔆</button>
+  <button type="button" class="theme-btn" data-theme="dark" title="暗色模式">🌙</button>
+</div>
+
+<div id="app">
+
+  <!-- 视图：主页 -->
+  <main id="view-home" class="view">
+    <section class="wrap hero">
+      <!--上方标签：<span class="tag"></span>-->
+      <h1>OscarLiu-Page</h1>
+      <p class="ent-placeholder">外网服务器存在网络波动，访问可能不稳定。</p>
+
+        <div class="links-section">
+        <div class="links-title">娱乐</div>
+        <a href="#/entertainment" class="ent-btn">进入娱乐专区</a>
+
+        <div class="links-title">工具</div>
+        <a href="#/calendar" class="link-item">▪ 日历</a>
+
+
+        <div class="links-title">新闻</div>
+        <a href="https://www.xinhuanet.com/" target="_blank" class="link-item">▪ 新华网</a>
+        <a href="https://www.people.com.cn/" target="_blank" class="link-item">▪ 人民网</a>
+        <a href="https://www.cctv.com/" target="_blank" class="link-item">▪ 央视网</a>
+
+        <div class="links-title">邮箱</div>
+        <a href="https://mail.163.com/" target="_blank" class="link-item">▪ 网易邮箱</a>
+        <a href="https://mail.qq.com/" target="_blank" class="link-item">▪ QQ邮箱</a>
+        <a href="https://moakt.com/" target="_blank" class="link-item">▪ 临时邮箱</a>
+
+        <div class="links-title">开发</div>
+        <a href="https://doubao.com/" target="_blank" class="link-item">▪ 豆包</a>
+        <a href="https://netlify.com/" target="_blank" class="link-item">▪ netlify</a>
+        <a href="https://jsrun.net/" target="_blank" class="link-item">▪ jsrun</a>
+        <a href="https://domain.digitalplat.org/" target="_blank" class="link-item">▪ DigitalPlat Domains</a>
+        <a href="https://app.pavo-ai.work/" target="_blank" class="link-item">▪ pavo-ai</a>
+        <a href="https://cloudflare.com/" target="_blank" class="link-item">▪ cloudflare</a>
+        <a href="https://showyourcode.app/" target="_blank" class="link-item">▪ showyourcode</a>
+        <a href="https://hlcode.cn/" target="_blank" class="link-item">▪ hlcode</a>
+
+      </div>
+      <div class="time-footer" id="clockMain"></div>
+    </section>
+  </main>
+
+  <!-- 视图：娱乐专区（网页内新页面） -->
+  <main id="view-entertainment" class="view hidden">
+    <section class="wrap hero">
+      <span class="tag">测试中</span>
+      <h1>娱乐专区</h1>
+      <p class="ent-placeholder">欢乐聚集地，快乐不打烊</p>
+      <div class="links-section">
+        <div class="links-title">视频</div>
+        <a href="https://www.bilibili.com/" target="_blank" class="link-item">▪ Bilibili</a>
+      </div>
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:16px">
+        <a href="#/home" class="ent-btn secondary">返回主页</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 视图：日历 -->
+  <main id="view-calendar" class="view hidden">
+    <section class="wrap hero">
+      <span class="tag">我的日程</span>
+      <h1>日历</h1>
+      <p class="ent-placeholder">查看当月日期，点击日期可选中标记</p>
+      <div class="calendar-card">
+        <div class="calendar-head">
+          <div class="calendar-title" id="calTitle"></div>
+          <div class="calendar-nav">
+            <button type="button" class="cal-nav-btn" id="calPrev" title="上一月">‹</button>
+            <button type="button" class="cal-nav-btn today-btn" id="calToday">今天</button>
+            <button type="button" class="cal-nav-btn" id="calNext" title="下一月">›</button>
+          </div>
+        </div>
+        <div class="calendar-week">
+          <div class="week-day">一</div>
+          <div class="week-day">二</div>
+          <div class="week-day">三</div>
+          <div class="week-day">四</div>
+          <div class="week-day">五</div>
+          <div class="week-day">六</div>
+          <div class="week-day">日</div>
+        </div>
+        <div class="calendar-grid" id="calGrid"></div>
+        <div class="calendar-foot" id="calFoot"></div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:16px">
+        <a href="#/home" class="ent-btn secondary">返回主页</a>
+      </div>
+    </section>
+  </main>
+
+
+</div>
+
+<script>
+// ===== 网页内视图路由 =====
+const viewHome = document.getElementById("view-home");
+const viewEnt = document.getElementById("view-entertainment");
+const viewCal = document.getElementById("view-calendar");
+
+function renderView() {
+  const hash = location.hash;
+  const isEnt = hash === "#/entertainment";
+  const isCal = hash === "#/calendar";
+  viewHome.classList.toggle("hidden", isEnt || isCal);
+  viewEnt.classList.toggle("hidden", !isEnt);
+  viewCal.classList.toggle("hidden", !isCal);
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", renderView);
+renderView();
+
+// ===== 日历 =====
+const calTitle = document.getElementById("calTitle");
+const calGrid = document.getElementById("calGrid");
+const calFoot = document.getElementById("calFoot");
+const calPrev = document.getElementById("calPrev");
+const calNext = document.getElementById("calNext");
+const calToday = document.getElementById("calToday");
+
+const weekFull = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+const nowDate = new Date();
+const calState = {
+  year: nowDate.getFullYear(),
+  month: nowDate.getMonth(),
+  selected: null // { y, m, d }
+};
+
+function pad(n) {
+  return String(n).padStart(2, "0");
+}
+
+function renderCalendar() {
+  const { year, month, selected } = calState;
+  calTitle.textContent = year + "年" + (month + 1) + "月";
+
+  // 周一开头：offset 0 = 周一
+  const firstDay = new Date(year, month, 1).getDay();
+  const lead = (firstDay + 6) % 7;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const daysInPrev = new Date(year, month, 0).getDate();
+
+  const todayY = nowDate.getFullYear();
+  const todayM = nowDate.getMonth();
+  const todayD = nowDate.getDate();
+
+  calGrid.innerHTML = "";
+
+  // 上月补位
+  for (let i = lead - 1; i >= 0; i--) {
+    const day = daysInPrev - i;
+    calGrid.appendChild(buildCell(year, month - 1, day, true));
+  }
+  // 本月
+  for (let d = 1; d <= daysInMonth; d++) {
+    calGrid.appendChild(buildCell(year, month, d, false));
+  }
+  // 下月补位，凑满 7 的倍数
+  const total = lead + daysInMonth;
+  const tail = (7 - (total % 7)) % 7;
+  for (let d = 1; d <= tail; d++) {
+    calGrid.appendChild(buildCell(year, month + 1, d, true));
+  }
+
+  // 底部信息
+  let footText = "今天：" + todayY + "-" + pad(todayM + 1) + "-" + pad(todayD) + " " + weekFull[nowDate.getDay()];
+  if (selected) {
+    const selDate = new Date(selected.y, selected.m, selected.d);
+    footText += "　|　已选：<strong>" + selected.y + "-" + pad(selected.m + 1) + "-" + pad(selected.d) + " " + weekFull[selDate.getDay()] + "</strong>";
+  }
+  calFoot.innerHTML = footText;
+}
+
+function buildCell(y, m, d, otherMonth) {
+  const cell = document.createElement("button");
+  cell.type = "button";
+  cell.textContent = d;
+  cell.classList.add("cal-cell");
+  if (otherMonth) cell.classList.add("other-month");
+
+  const realM = m < 0 ? 11 : m > 11 ? 0 : m;
+  const realY = y - (m < 0 ? 1 : 0) + (m > 11 ? 1 : 0);
+
+  const isToday = realY === nowDate.getFullYear() && realM === nowDate.getMonth() && d === nowDate.getDate();
+  if (isToday) cell.classList.add("today");
+
+  if (calState.selected &&
+      calState.selected.y === realY &&
+      calState.selected.m === realM &&
+      calState.selected.d === d) {
+    cell.classList.add("selected");
+  }
+
+  cell.addEventListener("click", () => {
+    calState.selected = { y: realY, m: realM, d };
+    renderCalendar();
+  });
+  return cell;
+}
+
+function shiftMonth(delta) {
+  calState.month += delta;
+  if (calState.month < 0) {
+    calState.month = 11;
+    calState.year -= 1;
+  } else if (calState.month > 11) {
+    calState.month = 0;
+    calState.year += 1;
+  }
+  renderCalendar();
+}
+
+calPrev.addEventListener("click", () => shiftMonth(-1));
+calNext.addEventListener("click", () => shiftMonth(1));
+calToday.addEventListener("click", () => {
+  calState.year = nowDate.getFullYear();
+  calState.month = nowDate.getMonth();
+  calState.selected = null;
+  renderCalendar();
+});
+
+renderCalendar();
+
+// ===== 主题切换：自动 / 浅色 / 暗色 =====
+const rootEl = document.documentElement;
+const THEME_KEY = "oscar-theme";
+const themeButtons = document.querySelectorAll(".theme-btn");
+
+function applyTheme(theme) {
+  // theme: "light" | "dark" | "auto"
+  rootEl.setAttribute("data-theme", theme);
+  themeButtons.forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.theme === theme);
+  });
+}
+
+// 读取本地偏好，首次默认为 auto
+let savedTheme = localStorage.getItem(THEME_KEY) || "light";
+applyTheme(savedTheme);
+
+themeButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const next = btn.dataset.theme;
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+  });
+});
+
+
+// ===== 实时时钟（含星期） =====
+const clockEl = document.getElementById("clockMain");
+const weekArr = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+
+function updateTime() {
+  const now = new Date();
+  const week = weekArr[now.getDay()];
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  const h = String(now.getHours()).padStart(2, "0");
+  const min = String(now.getMinutes()).padStart(2, "0");
+  const s = String(now.getSeconds()).padStart(2, "0");
+  const timeStr = "当前时间：" + y + "-" + m + "-" + d + " " + week + " " + h + ":" + min + ":" + s;
+  if (clockEl) clockEl.innerText = timeStr;
+}
+updateTime();
+setInterval(updateTime, 1000);
+</script>
+</body>
+</html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="79f0105d-37d1-4893-a3d3-50a214afdca2" data-app-host="app.netlify.com" data-account-tier="free"></script>
